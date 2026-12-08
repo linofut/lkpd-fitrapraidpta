@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //no 1
+        function nama() {
+        for (let i = 1; i <= 50; i++) {
+            console.log(i);
+            }
+        }try{
+            nama();
+        }catch(err){
+            alert(err);
+        }finally {
+            alert("Terima kasih telah menggunakan layanan kami");
+        }
+
+        function namaw() {
+            let i = 1;
+            while (i <= 50) {
+                console.log(i);
+                i++;
+            }
+        }try{
+            namaw();
+        }catch(err){
+            alert(err);
+        }finally {
+            alert("Terima kasih telah menggunakan layanan kami");
+        }
+
+        function namaC() {
+            let i = 1;
+            do {
+                console.log(i);
+                i++;
+            } while (i <= 50);
+        }try{
+            namaC();
+        }catch(err){
+            alert(err);
+        }finally {
+            alert("Terima kasih telah menggunakan layanan kami");
+        }
+
+        //no2
+        // function Curut() {
+        //     for (let i = 1; i <= 50; i++) {
+        //         if (i % 2 !== 0) {
+        //             console.log(`ganjil: ${i}`);
+        //         }else {
+        //             console.log(`genap: ${i}`);
+        //         }
+        //     }
+        // }Curut()
+
+        // function Keri() {
+        //     let gacoan = 1;
+        //     while (gacoan <= 50) {
+        //         if (gacoan % 2 !== 0) {
+        //             console.log(`ganjil: ${gacoan}` );
+        //         }else {
+        //             console.log(`genap: ${gacoan}`);
+        //         }
+        //         gacoan++;
+        //     }
+        // }Keri()
+
+        // function Iput() {
+        //     let ucing = 1;
+        //     do {
+        //         if (ucing % 2 !== 0) {
+        //             console.log(`ganjil: ${ucing}`);
+        //         }else {
+        //             console.log(`genap: ${ucing}`);
+        //         }
+        //         ucing++;
+        //     } while (ucing <= 50);
+        // }Iput()
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //no 1
+        function jerukbusuk() {
+        let berat_gram = parseFloat(prompt("Masukkan berat jeruk (gram): "));
+        let harga_per_100g = 500;
+        let total_harga_sebelum_diskon = (berat_gram / 100) * harga_per_100g;
+        let disko = 0.05 * total_harga_sebelum_diskon;
+        let total_harga_setelah_diskon = total_harga_sebelum_diskon - diskon;
+
+        console.log("Total harga sebelum diskon:", total_harga_sebelum_diskon);
+        console.log("Diskon:", diskon);
+        console.log("Total harga setelah diskon:", total_harga_setelah_diskon);
+
+        //no 2
+        let bilangan = parseInt(prompt("Masukkan bilangan bulat: "));
+        let satuan = bilangan % 10;
+        let puluhan = Math.floor(bilangan / 10) % 10;
+        let ratusan = Math.floor(bilangan / 100) % 10;
+
+        console.log(satuan + " satuan");
+        console.log(puluhan + " puluhan");
+        console.log(ratusan + " ratusan");
+
+        //no 3
+        let fahrenheit = parseFloat(prompt("Masukkan temperatur dalam Fahrenheit: "));
+        let celsius = (fahrenheit - 32) * 5 / 9;
+
+        if (celsius > 300) {
+            console.log("Panas");
+        } else if (celsius < 250) {
+            console.log("Dingin");
+        } else {
+            console.log("Normal");
+        }
+        }try{
+            jerukbusuk();
+        }catch(err){
+            alert(err);
+            alert("Ada yang salah bos! \n" + "Error name: " + err.name + "\n")
+        }finally {
+            alert("Terima kasih telah menggunakan layanan kami");
+        }
+    </script>
+</body>
+</html>

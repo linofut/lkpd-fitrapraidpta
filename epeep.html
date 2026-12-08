@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function fahrenheit(){
+            let fahrenheit = parseFloat(prompt('masukan angka fahrenheit'))
+            let celcius = (fahrenheit - 32) * 5 / 9
+            let suhu
+            if (fahrenheit >= 300){
+             } suhu = 'panas'
+             if (fahrenheit < 250) {
+                suhu ='dingin'
+            } else {
+                suhu ='normal'
+            }
+        
+
+alert(
+`hasil convert fahrenheit ke celcius
+fahrenheit: ${fahrenheit}
+celcius ${celcius.toFixed(1)}
+suhu ${suhu}`
+            )
+        }
+        fahrenheit()
+    </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //no 1
+        function jerukasem() {
+        let panjang_cm = parseFloat(prompt("Masukkan panjang persegi panjang (cm): "));
+        let beruk_jeruk = parseFloat(prompt("Masukkan berat jeruk (gram): "));
+        let harga_per_100g = 500;
+        let total_harga_sebelum_diskon = (berat_gram / 100) * harga_per_100g;
+        let diskon = 0.05 * total_harga_sebelum_diskon;
+        let total_harga_setelah_diskon = total_harga_sebelum_diskon - diskon;
+
+        window.alert("Total harga sebelum diskon: " + total_harga_sebelum_diskon);
+        window.alert("Diskon: " + diskon);
+        window.alert("Total harga setelah diskon: " + total_harga_setelah_diskon);
+
+        // //no 2
+        // var bilangan = parseInt(prompt("Masukkan bilangan bulat: "));
+        // var satuan = bilangan % 10;
+        // var puluhan = Math.floor(bilangan / 10) % 10;
+        // var ratusan = Math.floor(bilangan / 100) % 10;
+
+        // console.log(satuan, "satuan");
+        // console.log(puluhan, "puluhan");
+        // console.log(ratusan, "ratusan");
+
+        // //no 3
+        // var fahrenheit = parseFloat(prompt("Masukkan temperatur dalam Fahrenheit: "));
+        // var celsius = (fahrenheit - 32) * 5 / 9;
+
+        // if (celsius > 300) {
+        //     console.log("Panas");
+        // } else if (celsius < 250) {
+        //     console.log("Dingin");
+        // } else {
+        //     console.log("Normal");
+        // }
+        }try{
+            jerukasem();
+        }catch(err){
+            alert(err);
+            alert("Terjadi kesalahan \n" + "Error name: " + err.name + "\n")
+        }finally {
+            alert("Terima kasih telah menggunakan layanan kami");
+        }
+    </script>
+</body>
+</html>

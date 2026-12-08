@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>LKPD Logika & Algoritma</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 24px;
+    color: #222;
+  }
+  h1 {
+    text-align: center;
+    color: #1f3a5f;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #667;
+    margin-bottom: 28px;
+    font-size: 14px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-top: 4px solid #4a7cf7;
+  }
+  .card h2 {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    color: #1f3a5f;
+  }
+  .card .soal {
+    font-size: 13px;
+    color: #667;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+  .card h3 {
+    font-size: 14px;
+    color: #4a7cf7;
+    margin: 14px 0 6px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  table th, table td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid #eef1f5;
+  }
+  table th {
+    background: #f7f9fc;
+    color: #445;
+    font-weight: 600;
+    width: 45%;
+  }
+  table td { color: #222; font-weight: 500; }
+  .highlight {
+    background: #eaf1ff;
+    color: #1f3a5f;
+    font-weight: 700;
+    border-radius: 6px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .badge.green  { background: #e3f8e9; color: #1a7f37; }
+  .badge.red    { background: #fde8e8; color: #c0392b; }
+  .badge.blue   { background: #e6eefc; color: #1a4fa0; }
+  .badge.gray   { background: #eef0f3; color: #555; }
+  .scroll {
+    max-height: 220px;
+    overflow-y: auto;
+    background: #f7f9fc;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'Consolas', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #333;
+    white-space: pre-wrap;
+  }
+  .btn {
+    display: block;
+    margin: 30px auto 0;
+    padding: 12px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: #4a7cf7;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(74,124,247,0.4);
+  }
+  .btn:hover { background: #3568e0; }
+  .empty {
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+    padding: 40px 0;
+  }
+</style>
+</head>
+<body>
+
+<h1>LKPD Logika & Algoritma</h1>
+<div class="subtitle">Isi setiap prompt — nilai default sudah disediakan. Hasil muncul rapi di bawah.</div>
+
+<div id="hasil" class="grid">
+  <div class="empty" style="grid-column: 1/-1;">Klik tombol di bawah untuk mulai mengisi.</div>
+</div>
+
+<button class="btn" onclick="runAll()">🚀 Mulai Isi Semua LKPD</button>
+
+<script>
+/* ==================== HELPERS ==================== */
+const rupiah = n => "Rp " + Math.round(n).toLocaleString("id-ID");
+const angka  = n => Math.round(n).toLocaleString("id-ID");
+const fmt    = n => Number(n).toLocaleString("id-ID", { maximumFractionDigits: 2 });
+
+function askText(label, fallback) {
+  const v = prompt(label, fallback);
+  if (v === null || v.trim() === "") return fallback;
+  return v.trim();
+}
+function askNumber(label, fallback) {
+  const v = prompt(label, String(fallback));
+  if (v === null || v.trim() === "" || isNaN(Number(v))) return fallback;
+  return Number(v);
+}
+
+function card(title, soal, bodyHTML) {
+  return `<div class="card">
+    <h2>${title}</h2>
+    <div class="soal">${soal}</div>
+    ${bodyHTML}
+  </div>`;
+}
+
+/* ==================== LKPD 1 ==================== */
+function lkpd1() {
+  // No.1
+  const g1 = askText("LKPD 1 No.1 - Isi Gelas 1:", "Hijau");
+  const g2 = askText("LKPD 1 No.1 - Isi Gelas 2:", "Merah");
+  let temp = g1, gelas1 = g2, gelas2 = temp;
+
+  const no1 = card("LKPD 1 — No. 1", "Tukar isi 2 gelas berwarna berbeda.", `
+    <h3>Sebelum</h3>
+    <table>
+      <tr><th>Gelas 1</th><td>${g1}</td></tr>
+      <tr><th>Gelas 2</th><td>${g2}</td></tr>
+    </table>
+    <h3>Sesudah</h3>
+    <table>
+      <tr><th>Gelas 1</th><td class="highlight">${gelas1}</td></tr>
+      <tr><th>Gelas 2</th><td class="highlight">${gelas2}</td></tr>
+    </table>
+  `);
+
+  // No.2 & 3
+  const a = askNumber("LKPD 1 No.2/3 - Bilangan 1:", 10);
+  const b = askNumber("LKPD 1 No.2/3 - Bilangan 2:", 25);
+  const c = askNumber("LKPD 1 No.2/3 - Bilangan 3:", 17);
+  let max = a;
+  if (b > max) max = b;
+  if (c > max) max = c;
+
+  const no2 = card("LKPD 1 — No. 2 & 3", "Cari bilangan terbesar dari 3 bilangan (pseudocode & flowchart).", `
+    <table>
+      <tr><th>Bilangan 1</th><td>${angka(a)}</td></tr>
+      <tr><th>Bilangan 2</th><td>${angka(b)}</td></tr>
+      <tr><th>Bilangan 3</th><td>${angka(c)}</td></tr>
+      <tr class="highlight"><th>Terbesar</th><td>${angka(max)}</td></tr>
+    </table>
+  `);
+
+  return no1 + no2;
+}
+
+/* ==================== LKPD 2 ==================== */
+function lkpd2() {
+  // No.1
+  const nama = askText("LKPD 2 No.1 - Nama Karyawan:", "Budi");
+  const pokok = askNumber("LKPD 2 No.1 - Gaji Pokok (Rp):", 5000000);
+  const tunj = 0.20 * pokok;
+  const pajak = 0.15 * (pokok + tunj);
+  const bersih = pokok + tunj - pajak;
+
+  const no1 = card("LKPD 2 — No. 1", "Hitung gaji bersih karyawan (tunjangan 20%, pajak 15%).", `
+    <table>
+      <tr><th>Nama</th><td>${nama}</td></tr>
+      <tr><th>Gaji Pokok</th><td>${rupiah(pokok)}</td></tr>
+      <tr><th>Tunjangan (20%)</th><td>${rupiah(tunj)}</td></tr>
+      <tr><th>Pajak (15% × (pokok+tunj))</th><td>${rupiah(pajak)}</td></tr>
+      <tr class="highlight"><th>Gaji Bersih</th><td>${rupiah(bersih)}</td></tr>
+    </table>
+  `);
+
+  // No.2
+  const j = askNumber("LKPD 2 No.2 - Jam:", 1);
+  const m = askNumber("LKPD 2 No.2 - Menit:", 30);
+  const d = askNumber("LKPD 2 No.2 - Detik:", 40);
+  const total = j * 3600 + m * 60 + d;
+
+  const no2 = card("LKPD 2 — No. 2", "Konversi jam-menit-detik ke total detik.", `
+    <table>
+      <tr><th>Jam</th><td>${j} jam</td></tr>
+      <tr><th>Menit</th><td>${m} menit</td></tr>
+      <tr><th>Detik</th><td>${d} detik</td></tr>
+      <tr class="highlight"><th>Total Detik</th><td>${angka(total)} detik</td></tr>
+    </table>
+  `);
+
+  // No.3
+  const t = askNumber("LKPD 2 No.3 - Total Detik:", 5440);
+  const jj = Math.floor(t / 3600);
+  const sisa = t % 3600;
+  const mm = Math.floor(sisa / 60);
+  const dd = sisa % 60;
+
+  const no3 = card("LKPD 2 — No. 3", "Konversi total detik ke jam-menit-detik.", `
+    <table>
+      <tr><th>Input Total Detik</th><td>${angka(t)} detik</td></tr>
+      <tr class="highlight"><th>Hasil</th><td>${jj} jam ${mm} menit ${dd} detik</td></tr>
+    </table>
+  `);
+
+  return no1 + no2 + no3;
+}
+
+/* ==================== LKPD 3 ==================== */
+function lkpd3() {
+  // No.1
+  const berat = askNumber("LKPD 3 No.1 - Berat Jeruk (gram):", 250);
+  const hargaPer100 = 500;
+  const sebelum = (berat / 100) * hargaPer100;
+  const diskon = 0.05 * sebelum;
+  const sesudah = sebelum - diskon;
+
+  const no1 = card("LKPD 3 — No. 1", "Total bayar jeruk (Rp500/100g, diskon 5%).", `
+    <table>
+      <tr><th>Berat Jeruk</th><td>${angka(berat)} gram</td></tr>
+      <tr><th>Harga per 100g</th><td>${rupiah(hargaPer100)}</td></tr>
+      <tr><th>Total Sebelum Diskon</th><td>${rupiah(sebelum)}</td></tr>
+      <tr><th>Diskon (5%)</th><td>${rupiah(diskon)}</td></tr>
+      <tr class="highlight"><th>Total Setelah Diskon</th><td>${rupiah(sesudah)}</td></tr>
+    </table>
+  `);
+
+  // No.2
+  const bil = askNumber("LKPD 3 No.2 - Bilangan Bulat:", 1234567);
+  const abs = Math.abs(Math.trunc(bil));
+  const sat = abs % 10;
+  const pul = Math.floor(abs / 10) % 10;
+  const rat = Math.floor(abs / 100) % 10;
+
+  const no2 = card("LKPD 3 — No. 2", "Ambil angka satuan, puluhan, ratusan.", `
+    <table>
+      <tr><th>Bilangan</th><td>${angka(bil)}</td></tr>
+      <tr><th>Satuan</th><td>${sat}</td></tr>
+      <tr><th>Puluhan</th><td>${pul}</td></tr>
+      <tr><th>Ratusan</th><td>${rat}</td></tr>
+    </table>
+  `);
+
+  // No.3
+  const f = askNumber("LKPD 3 No.3 - Suhu Fahrenheit:", 95);
+  const c = ((f - 32) * 5) / 9;
+  let status, cls;
+  if (c > 30)      { status = "Panas";  cls = "red"; }
+  else if (c < 25) { status = "Dingin"; cls = "blue"; }
+  else             { status = "Normal"; cls = "green"; }
+
+  const no3 = card("LKPD 3 — No. 3", "Klasifikasi cuaca (Panas >30°C, Dingin <25°C).", `
+    <table>
+      <tr><th>Suhu Fahrenheit</th><td>${fmt(f)} °F</td></tr>
+      <tr><th>Suhu Celsius</th><td>${fmt(c)} °C</td></tr>
+      <tr class="highlight"><th>Status Cuaca</th><td><span class="badge ${cls}">${status}</span></td></tr>
+    </table>
+  `);
+
+  return no1 + no2 + no3;
+}
+
+/* ==================== LKPD 4 ==================== */
+function lkpd4() {
+  // No.1
+  const pabp = askNumber("LKPD 4 No.1 - Nilai PABP:", 70);
+  const mtk  = askNumber("LKPD 4 No.1 - Nilai Matematika:", 82);
+  const dpk  = askNumber("LKPD 4 No.1 - Nilai DPK:", 77);
+  const rata = (pabp + mtk + dpk) / 3;
+  let grade;
+  if (rata >= 80) grade = "A";
+  else if (rata >= 75) grade = "B";
+  else if (rata >= 65) grade = "C";
+  else if (rata >= 45) grade = "D";
+  else if (rata >= 0)  grade = "E";
+  else grade = "K";
+
+  const no1 = card("LKPD 4 — No. 1", "Tentukan grade dari rata-rata 3 mapel.", `
+    <table>
+      <tr><th>PABP</th><td>${pabp}</td></tr>
+      <tr><th>Matematika</th><td>${mtk}</td></tr>
+      <tr><th>DPK</th><td>${dpk}</td></tr>
+      <tr><th>Rata-rata</th><td>${fmt(rata)}</td></tr>
+      <tr class="highlight"><th>Grade</th><td>${grade}</td></tr>
+    </table>
+  `);
+
+  // No.2
+  const kode = askText("LKPD 4 No.2 - Kode Pegawai (11 digit):", "22505197803");
+  const namaBulan = ["JANUARI","FEBRUARI","MARET","APRIL","MEI","JUNI",
+    "JULI","AGUSTUS","SEPTEMBER","OKTOBER","NOVEMBER","DESEMBER"];
+
+  let isi2;
+  if (!/^\d{11}$/.test(kode)) {
+    isi2 = `<div class="scroll" style="color:#c0392b;">Kode tidak valid — harus 11 digit angka.</div>`;
+  } else {
+    const g  = kode[0];
+    const dd = kode.substring(1, 3);
+    const mm = parseInt(kode.substring(3, 5), 10);
+    const yy = kode.substring(5, 9);
+    const nn = parseInt(kode.substring(9, 11), 10);
+
+    let gol;
+    switch (g) {
+      case "1": gol = 1; break;
+      case "2": gol = 2; break;
+      case "3": gol = 3; break;
+      case "4": gol = 4; break;
+      default:  gol = "Tidak valid";
+    }
+
+    if (mm < 1 || mm > 12) {
+      isi2 = `<div class="scroll" style="color:#c0392b;">Bulan tidak valid.</div>`;
+    } else {
+      isi2 = `
+        <table>
+          <tr><th>Kode Pegawai</th><td>${kode}</td></tr>
+          <tr><th>Nomor Golongan</th><td>${gol}</td></tr>
+          <tr><th>Tanggal Lahir</th><td>${dd} ${namaBulan[mm - 1]} ${yy}</td></tr>
+          <tr class="highlight"><th>Nomor Urut</th><td>${nn}</td></tr>
+        </table>`;
+    }
+  }
+  const no2 = card("LKPD 4 — No. 2", "Pecah kode pegawai gddmmyyyynn.", isi2);
+
+  // No.3
+  const waktu = askText("LKPD 4 No.3 - Waktu (hh:mm:ss):", "02:13:23");
+  const parts = waktu.split(":").map(Number);
+  const [h0, m0, s0] = parts;
+  let tot = h0 * 3600 + m0 * 60 + s0 + 1;
+  tot = ((tot % 86400) + 86400) % 86400;
+  const h1 = String(Math.floor(tot / 3600)).padStart(2, "0");
+  const m1 = String(Math.floor((tot % 3600) / 60)).padStart(2, "0");
+  const s1 = String(tot % 60).padStart(2, "0");
+
+  const no3 = card("LKPD 4 — No. 3", "Tambahkan 1 detik ke waktu (hh:mm:ss).", `
+    <table>
+      <tr><th>Waktu Awal</th><td>${waktu}</td></tr>
+      <tr class="highlight"><th>Setelah +1 Detik</th><td>${h1}:${m1}:${s1}</td></tr>
+    </table>
+  `);
+
+  return no1 + no2 + no3;
+}
+
+/* ==================== LKPD 5 ==================== */
+function lkpd5() {
+  const batas = askNumber("LKPD 5 - Batas Akhir Bilangan:", 50);
+
+  const list1 = [], list2 = [], list3 = [], list4 = [];
+  for (let i = 1; i <= batas; i++) {
+    list1.push(i);
+    if (i % 2 === 1) list2.push(i);
+    else             list3.push(i);
+    list4.push(`${i} bilangan ${i % 2 === 1 ? "ganjil" : "genap"}`);
+  }
+
+  const wrap = arr => arr.join(", ");
+
+  const no1 = card("LKPD 5 — No. 1", `Cetak bilangan 1 s.d. ${batas}.`,
+    `<div class="scroll">${wrap(list1)}</div>`);
+
+  const no2 = card("LKPD 5 — No. 2", `Cetak bilangan ganjil 1 s.d. ${batas}.`,
+    `<div class="scroll">${wrap(list2)}</div>`);
+
+  const no3 = card("LKPD 5 — No. 3", `Cetak bilangan genap 1 s.d. ${batas}.`,
+    `<div class="scroll">${wrap(list3)}</div>`);
+
+  const no4 = card("LKPD 5 — No. 4", "Cetak ganjil & genap dengan keterangan.",
+    `<div class="scroll">${list4.join("\n")}</div>`);
+
+  // No.5 - 20 bilangan
+  const data = [];
+  for (let i = 1; i <= 20; i++) {
+    data.push(askNumber(`LKPD 5 No.5 - Bilangan ke-${i}:`, i));
+  }
+  let max = data[0], min = data[0], total = 0;
+  for (const x of data) {
+    if (x > max) max = x;
+    if (x < min) min = x;
+    total += x;
+  }
+  const no5 = card("LKPD 5 — No. 5", "Terbesar, terkecil, rata-rata dari 20 bilangan.", `
+    <h3>Data Input</h3>
+    <div class="scroll">${wrap(data)}</div>
+    <h3>Hasil</h3>
+    <table>
+      <tr><th>Terbesar</th><td>${angka(max)}</td></tr>
+      <tr><th>Terkecil</th><td>${angka(min)}</td></tr>
+      <tr class="highlight"><th>Rata-rata</th><td>${fmt(total / data.length)}</td></tr>
+    </table>
+  `);
+
+  return no1 + no2 + no3 + no4 + no5;
+}
+
+/* ==================== LKPD 6 ==================== */
+function lkpd6() {
+  // No.1
+  const jumlah = askNumber("LKPD 6 No.1 - Jumlah Siswa:", 15);
+  const mapel = ["MTK", "INDO", "INGG", "DPK", "Agama"];
+  const siswa = [];
+
+  for (let i = 1; i <= jumlah; i++) {
+    const nama = askText(`LKPD 6 No.1 - Nama Siswa ke-${i}:`, `Siswa ${i}`);
+    const nilai = {};
+    for (const m of mapel) {
+      nilai[m] = askNumber(`LKPD 6 No.1 - Nilai ${m} (${nama}):`, 95);
+    }
+    const hadir = askNumber(`LKPD 6 No.1 - Kehadiran ${nama} (%):`, 100);
+    siswa.push({ nama, nilai, hadir });
+  }
+
+  let rowsSiswa = "";
+  const juara = [];
+  for (const s of siswa) {
+    const tot = mapel.reduce((t, m) => t + s.nilai[m], 0);
+    const lolos = tot >= 475 && s.hadir === 100;
+    if (lolos) juara.push({ nama: s.nama, total: tot });
+    rowsSiswa += `<tr>
+      <td>${s.nama}</td>
+      <td>${tot}</td>
+      <td>${s.hadir}%</td>
+      <td><span class="badge ${lolos ? "green" : "gray"}">${lolos ? "Lolos" : "-"}</span></td>
+    </tr>`;
+  }
+
+  const juaraHTML = juara.length
+    ? juara.map(j => `<span class="badge green">🏆 ${j.nama} (Total: ${j.total})</span>`).join(" ")
+    : `<span class="badge red">Tidak ada yang lolos</span>`;
+
+  const no1 = card("LKPD 6 — No. 1", "Cari juara kelas (total 5 mapel ≥ 475 & kehadiran 100%).", `
+    <table>
+      <thead><tr><th>Nama</th><th>Total</th><th>Hadir</th><th>Status</th></tr></thead>
+      <tbody>${rowsSiswa}</tbody>
+    </table>
+    <h3>Juara Kelas</h3>
+    <div>${juaraHTML}</div>
+  `);
+
+  // No.2
+  const vip = askNumber("LKPD 6 No.2 - Tiket VIP Terjual:", 35);
+  const eks = askNumber("LKPD 6 No.2 - Tiket Eksekutif Terjual:", 20);
+  const eko = askNumber("LKPD 6 No.2 - Tiket Ekonomi Terjual:", 30);
+  const hVip = askNumber("LKPD 6 No.2 - Harga VIP (Rp):", 100000);
+  const hEks = askNumber("LKPD 6 No.2 - Harga Eksekutif (Rp):", 75000);
+  const hEko = askNumber("LKPD 6 No.2 - Harga Ekonomi (Rp):", 50000);
+
+  const pVip = vip >= 35 ? 0.25 : vip >= 20 ? 0.15 : 0.05;
+  const pEks = eks >= 40 ? 0.20 : eks >= 20 ? 0.10 : 0.02;
+  const pEko = 0.07;
+
+  const untVip = vip * hVip * pVip;
+  const untEks = eks * hEks * pEks;
+  const untEko = eko * hEko * pEko;
+  const totalUnt = untVip + untEks + untEko;
+  const totalTiket = vip + eks + eko;
+
+  const no2 = card("LKPD 6 — No. 2", "Hitung keuntungan penjualan tiket bioskop.", `
+    <table>
+      <thead><tr><th>Kelas</th><th>Terjual</th><th>% Untung</th><th>Keuntungan</th></tr></thead>
+      <tbody>
+        <tr><td>VIP</td><td>${vip}</td><td>${(pVip * 100)}%</td><td>${rupiah(untVip)}</td></tr>
+        <tr><td>Eksekutif</td><td>${eks}</td><td>${(pEks * 100)}%</td><td>${rupiah(untEks)}</td></tr>
+        <tr><td>Ekonomi</td><td>${eko}</td><td>${(pEko * 100)}%</td><td>${rupiah(untEko)}</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <tr><th>Total Tiket Terjual</th><td>${angka(totalTiket)} tiket</td></tr>
+      <tr class="highlight"><th>Total Keuntungan</th><td>${rupiah(totalUnt)}</td></tr>
+    </table>
+  `);
+
+  return no1 + no2;
+}
+
+/* ==================== RUN ==================== */
+function runAll() {
+  const el = document.getElementById("hasil");
+  el.innerHTML = "";
+
+  const html = lkpd1() + lkpd2() + lkpd3() + lkpd4() + lkpd5() + lkpd6();
+  el.innerHTML = html;
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>

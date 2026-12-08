@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    function hitungHargaJeruk() {
+    let beratKg = parseFloat(prompt("Masukkan berat jeruk (dalam kg):"));
+    
+    let hargaPerKg = 500;
+    let totalSebelumDiskon = beratKg * hargaPerKg;
+    let nominalDiskon = totalSebelumDiskon * 0.05; 
+    let totalSetelahDiskon = totalSebelumDiskon - nominalDiskon;
+    
+    alert(
+`=== Rincian Pembayaran Jeruk ===
+Total Harga Sebelum Diskon : Rp ${totalSebelumDiskon.toLocaleString('id-ID')}
+Diskon (5%)  : Rp ${nominalDiskon.toLocaleString('id-ID')}
+Total Harga Setelah Diskon : Rp ${totalSetelahDiskon.toLocaleString('id-ID')}`);
+}
+hitungHargaJeruk();
+
+function ekstrakAngka() {
+    let bilangan = parseInt(prompt("Masukkan sebuah bilangan bulat (contoh: 1234567):"));
+    
+    let angkaPositif = Math.abs(bilangan);
+    
+    let satuan = angkaPositif % 10;
+    let puluhan = Math.floor(angkaPositif / 10) % 10;
+    let ratusan = Math.floor(angkaPositif / 100) % 10;
+    
+    alert(`
+=== Hasil Ekstraksi Angka ===
+Bilangan Input : ${bilangan}
+Angka Satuan   : ${satuan}
+Angka Puluhan  : ${puluhan}
+Angka Ratusan  : ${ratusan}`);
+}
+
+ekstrakAngka();
+
+function cekCuaca() {
+    let fahrenheit = parseFloat(prompt("Masukkan suhu dalam derajat Fahrenheit:"));
+    let celcius = (fahrenheit - 32) * 5 / 9;
+    let statusCuaca = "";
+    
+    if (celcius > 300) {
+        statusCuaca = "Panas";
+    } else if (celcius < 250) {
+        statusCuaca = "Dingin";
+    } else {
+        statusCuaca = "Normal"; 
+    }
+    
+    alert(`
+=== Hasil Cek Cuaca ===
+Suhu Fahrenheit : ${fahrenheit} F
+Suhu Celcius    : ${celcius.toFixed(1)} C
+Status Cuaca    : ${statusCuaca}`);
+}
+
+cekCuaca();
+    </script>
+</body>
+</html>

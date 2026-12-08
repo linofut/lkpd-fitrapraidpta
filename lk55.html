@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Soal 1 - Cari juara kelas
+// Syarat juara: kehadiran 100% dan total 5 nilai minimal 475.
+// Kalau ada beberapa yang lolos, ambil total tertinggi.
+function soal1() {
+  const jumlahSiswa = 15;
+  let juara = null;
+  let nilaiTertinggi = 0;
+
+  for (let i = 1; i <= jumlahSiswa; i++) {
+    const nama = prompt("Siswa " + i + " - Nama:");
+    if (nama === null) {
+      alert("Dibatalkan.");
+      return;
+    }
+
+    const kehadiran = parseFloat(prompt("Kehadiran " + nama + " (%):"));
+    const mtk = parseFloat(prompt("Nilai MTK " + nama + ":"));
+    const indo = parseFloat(prompt("Nilai INDO " + nama + ":"));
+    const ingg = parseFloat(prompt("Nilai INGG " + nama + ":"));
+    const dpk = parseFloat(prompt("Nilai DPK " + nama + ":"));
+    const agama = parseFloat(prompt("Nilai Agama " + nama + ":"));
+
+    if ([kehadiran, mtk, indo, ingg, dpk, agama].some(isNaN)) {
+      alert("Input tidak valid, siswa ini dilewati.");
+      continue;
+    }
+
+    const total = mtk + indo + ingg + dpk + agama;
+
+    if (kehadiran === 100 && total >= 475 && total > nilaiTertinggi) {
+      juara = nama;
+      nilaiTertinggi = total;
+    }
+  }
+
+  if (juara === null) {
+    alert("Tidak ada siswa yang memenuhi syarat juara.");
+    return;
+  }
+
+  alert(
+    "JUARA KELAS\n" +
+    "Nama        : " + juara + "\n" +
+    "Total nilai : " + nilaiTertinggi + "\n" +
+    "Rata-rata   : " + (nilaiTertinggi / 5).toFixed(2)
+  );
+}
+
+
+// Soal 2 - Penghasilan tiket bioskop
+function rupiah(angka) {
+  return "Rp " + Math.round(angka).toLocaleString("id-ID");
+}
+
+// Minta jumlah tiket sampai valid (0-50). Return null kalau di-cancel.
+function inputTiket(kelas) {
+  while (true) {
+    const jawab = prompt("Jumlah tiket " + kelas + " terjual (0-50):");
+    if (jawab === null) return null;
+
+    const jumlah = parseInt(jawab);
+    if (!isNaN(jumlah) && jumlah >= 0 && jumlah <= 50) return jumlah;
+
+    alert("Jumlah tiket " + kelas + " harus antara 0 sampai 50!");
+  }
+}
+
+function soal2() {
+  const hargaVip = parseFloat(prompt("Harga tiket VIP:"));
+  const hargaEks = parseFloat(prompt("Harga tiket Eksekutif:"));
+  const hargaEko = parseFloat(prompt("Harga tiket Ekonomi:"));
+
+  if ([hargaVip, hargaEks, hargaEko].some(h => isNaN(h) || h < 0)) {
+    alert("Harga tidak valid!");
+    return;
+  }
+
+  const tVip = inputTiket("VIP");
+  if (tVip === null) return;
+  const tEks = inputTiket("Eksekutif");
+  if (tEks === null) return;
+  const tEko = inputTiket("Ekonomi");
+  if (tEko === null) return;
+
+  // Persen keuntungan ditulis sebagai bilangan bulat (5 = 5%)
+  let persenVip = 5;
+  if (tVip >= 35) persenVip = 25;
+  else if (tVip >= 20) persenVip = 15;
+
+  let persenEks = 2;
+  if (tEks >= 40) persenEks = 20;
+  else if (tEks >= 20) persenEks = 10;
+
+  const persenEko = 7;
+
+  const pendapatanVip = tVip * hargaVip;
+  const pendapatanEks = tEks * hargaEks;
+  const pendapatanEko = tEko * hargaEko;
+
+  const untungVip = pendapatanVip * persenVip / 100;
+  const untungEks = pendapatanEks * persenEks / 100;
+  const untungEko = pendapatanEko * persenEko / 100;
+
+  const totalUntung = untungVip + untungEks + untungEko;
+  const totalPendapatan = pendapatanVip + pendapatanEks + pendapatanEko;
+  const totalTiket = tVip + tEks + tEko;
+
+  alert(
+    "KEUNTUNGAN PER KELAS\n" +
+    "VIP       : " + rupiah(untungVip) + " (" + persenVip + "% dari " + rupiah(pendapatanVip) + ")\n" +
+    "Eksekutif : " + rupiah(untungEks) + " (" + persenEks + "% dari " + rupiah(pendapatanEks) + ")\n" +
+    "Ekonomi   : " + rupiah(untungEko) + "d (" + persenEko + "% dari " + rupiah(pendapatanEko) + ")\n\n" +
+    "TOTAL\n" +
+    "Keuntungan : " + rupiah(totalUntung) + "\n" +
+    "Pendapatan : " + rupiah(totalPendapatan) + "\n\n" +
+    "Tiket terjual: VIP " + tVip + ", Eksekutif " + tEks + ", Ekonomi " + tEko + "\n" +
+    "Total        : " + totalTiket + " / 150"
+  );
+}
+
+
+// Hapus tanda // untuk menjalankan
+soal1();
+soal2();
+    </script>
+</body>
+</html>

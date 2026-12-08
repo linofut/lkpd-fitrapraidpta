@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function kasibat() {
+            for (let tahun = 1600; tahun <= 2026; tahun++) {
+                if ((tahun % 400 == 0) || (tahun % 4 == 0 && tahun % 100 != 0)) {
+                    console.log(`Tahun kabisat: ${tahun}`);
+                }
+            else{
+                console.log(`Tahun bukan kabisat: ${tahun}`);
+            }
+        }kasibat();
+
+        // function ngibrit() {
+        //     let tahun = 1600;
+        //     while (tahun <= 2026) {
+        //         if ((tahun % 400 === 0) || (tahun % 4 === 0 && tahun % 100 !== 0)) {
+        //             console.log(`Tahun kabisat: ${tahun}`);
+        //         }else {
+        //             console.log(`Tahun bukan kabisat: ${tahun}`);
+        //         }
+        //         tahun++;
+        //     }
+        // }ngibrit();
+
+        // function buburayam() {
+        //     let tahun = 1600;
+        //     do {
+        //         if ((tahun % 400 === 0) || (tahun % 4 === 0 && tahun % 100 !== 0)) {
+        //             console.log(`Tahun kabisat: ${tahun}`);
+        //         } else {
+        //             console.log(`Tahun bukan kabisat: ${tahun}`);
+        //         }
+        //         tahun++;
+        //     } while (tahun <= 2026);
+        // }buburayam();
+         }try{
+            kabisat();
+        }catch(err){
+            alert(err);
+            alert("Terjadi kesalahan \n" + "Error name: " + err.name + "\n")
+        }finally {
+            alert("Terima kasih telah menggunakan layanan kami");
+        }
+    </script>
+</body>
+</html>
