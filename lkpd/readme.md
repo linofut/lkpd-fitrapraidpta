@@ -1,2 +1,2 @@
-#penampakan horror
+#penampakan horor
 ![gtg](image.png)
