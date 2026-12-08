@@ -1,2 +1,2 @@
-#easter egg emil kecil
+#penampakan horror
 ![gtg](image.png)
